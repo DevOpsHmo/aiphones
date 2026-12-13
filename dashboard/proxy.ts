@@ -54,7 +54,20 @@ function withSecurity(response: NextResponse, policy: string) {
 export async function proxy(request: NextRequest) {
   const { url, key, configured } = getSupabasePublicEnv();
   const policy = contentSecurityPolicy(url);
-  if (!configured) {
+  const pathname = request.nextUrl.pathname;
+  const isPublic =
+    pathname === "/" ||
+    pathname === "/api/hire" ||
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/llms.txt" ||
+    pathname === "/ai-catalog.json" ||
+    pathname === "/icon" ||
+    pathname === "/apple-icon" ||
+    pathname.startsWith("/auth");
+
+  if (!configured || isPublic) {
     const response = NextResponse.next();
     withSecurity(response, policy);
     return response;
@@ -92,21 +105,8 @@ export async function proxy(request: NextRequest) {
 
     const { data } = await supabase.auth.getClaims();
     const user = data?.claims;
-    const pathname = request.nextUrl.pathname;
 
-    const isPublic =
-      pathname === "/" ||
-      pathname === "/manifest.webmanifest" ||
-      pathname === "/robots.txt" ||
-      pathname === "/sitemap.xml" ||
-      pathname === "/llms.txt" ||
-      pathname === "/ai-catalog.json" ||
-      pathname === "/icon" ||
-      pathname === "/apple-icon" ||
-      pathname.startsWith("/login") ||
-      pathname.startsWith("/auth");
-
-    if (!user && !isPublic) {
+    if (!user && !pathname.startsWith("/login")) {
       const redirect = NextResponse.redirect(new URL("/login", request.url));
       withSecurity(redirect, policy);
       return redirect;

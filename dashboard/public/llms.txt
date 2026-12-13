@@ -1,6 +1,6 @@
 # Ai-Phones
 
-> Panel de pedidos por teléfono para pizzerías. La voz toma el pedido y la cocina lo ve en el tablero.
+> Contestadora de IA para restaurantes: mismo número, cotización gratis e instalación en el negocio.
 
 Sitio: https://www.ai-phones.online/
 

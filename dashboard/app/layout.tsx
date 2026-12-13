@@ -1,9 +1,9 @@
-import KitchenCursor from "./KitchenCursor";
 import "./globals.css";
 
 export const metadata = {
   title: "Ai-Phones",
-  description: "Panel de pedidos por teléfono",
+  description:
+    "Contestadora de IA para restaurantes. Mismo número, cotización gratis e instalación en tu negocio.",
   applicationName: "Ai-Phones",
   appleWebApp: {
     capable: true,
@@ -35,7 +35,6 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body>
-        <KitchenCursor />
         {children}
       </body>
     </html>
