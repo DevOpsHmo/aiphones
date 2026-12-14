@@ -7933,7 +7933,9 @@ html:has(.tx-root) body {
 
 .tx-ask-list {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 8px;
+  min-height: 0;
 }
 
 .tx-ask-list button {
@@ -7942,13 +7944,14 @@ html:has(.tx-root) body {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 18px;
+  min-height: 72px;
+  padding: 18px 20px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   background: rgba(10, 10, 16, 0.55);
   backdrop-filter: blur(14px);
   color: rgba(255, 255, 255, 0.72);
-  font: 500 15px/1.3 var(--tx-sans), sans-serif;
+  font: 500 15px/1.35 var(--tx-sans), sans-serif;
   text-align: left;
   cursor: pointer;
   transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
@@ -8003,9 +8006,10 @@ html:has(.tx-root) body {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 18px;
   min-height: 100%;
-  padding: 28px;
+  padding: clamp(22px, 3.2vh, 36px) clamp(22px, 2.4vw, 34px);
   border: 1px solid rgba(123, 47, 240, 0.45);
   border-radius: 16px;
   background:
@@ -8030,6 +8034,15 @@ html:has(.tx-root) body {
   60%, 100% { background-position: -120% 0; }
 }
 
+.tx-ask-answer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
 .tx-ask-answer small {
   font: 600 11px/1 var(--tx-sans), sans-serif;
   letter-spacing: 0.24em;
@@ -8038,16 +8051,17 @@ html:has(.tx-root) body {
 }
 
 .tx-ask-answer h3 {
-  margin: 12px 0 10px;
-  font: 600 clamp(22px, 2.6vw, 30px)/1.1 var(--tx-display), sans-serif;
+  margin: 0;
+  font: 600 clamp(22px, 2.6vw, 30px)/1.15 var(--tx-display), sans-serif;
   letter-spacing: 0.03em;
   color: #fff;
 }
 
 .tx-ask-answer p {
   margin: 0;
-  font: 400 16px/1.55 var(--tx-sans), sans-serif;
-  color: rgba(255, 255, 255, 0.82);
+  font: 400 clamp(15px, 1.9vh, 17px)/1.6 var(--tx-sans), sans-serif;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 42ch;
 }
 
 .tx-ask-answer > * {
@@ -8065,7 +8079,8 @@ html:has(.tx-root) body {
 .tx-ask-dots {
   display: flex;
   gap: 6px;
-  margin-top: 20px;
+  margin-top: 0;
+  flex: none;
 }
 
 .tx-ask-dots i {
@@ -8095,9 +8110,11 @@ html:has(.tx-root) body {
   }
 
   .tx-ask-list button {
-    padding: 10px 12px;
+    min-height: 64px;
+    padding: 12px 12px;
     gap: 8px;
     font-size: 12.5px;
+    align-items: flex-start;
   }
 
   .tx-ask-list button:hover {
@@ -8111,15 +8128,23 @@ html:has(.tx-root) body {
   .tx-ask-panel {
     flex: 1;
     min-height: 0;
-    padding: 16px;
+    justify-content: center;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .tx-ask-answer {
+    justify-content: center;
+    gap: 10px;
   }
 
   .tx-ask-answer p {
     font-size: 14px;
+    max-width: none;
   }
 
   .tx-ask-dots {
-    margin-top: auto;
+    margin-top: 0;
   }
 }
 

@@ -62,10 +62,22 @@ const HOW_STEPS = [
 ];
 
 const FAQ = [
-  { q: "¿Cambiamos el número del restaurante?", a: "No. Tus clientes marcan el mismo. Solo se desvía al conmutador de la IA." },
-  { q: "¿La cotización cuesta?", a: "No. Es en línea y gratis. El costo empieza si contratas la instalación." },
-  { q: "¿Qué pago cada mes?", a: "Luna: solo los minutos usados. Tierra y Saturno: su mensualidad más los minutos del plan." },
-  { q: "¿Cómo pago la instalación?", a: `Transferencia a la CLABE y comprobante al WhatsApp ${WHATSAPP_DISPLAY}.` }
+  {
+    q: "¿Cambiamos el número del restaurante?",
+    a: "No. Tus clientes siguen marcando el mismo número de siempre. Solo configuramos un desvío hacia el conmutador en la nube de Ai-Phones: la IA contesta, toma el pedido y tú conservas tu línea pública sin reimprimir menús ni anuncios."
+  },
+  {
+    q: "¿La cotización cuesta?",
+    a: "No. La cotización es 100% en línea y gratis. Indicas cuántas llamadas atiendes y te mostramos qué plan te conviene. Solo pagas cuando decides contratar la instalación y el uso del servicio."
+  },
+  {
+    q: "¿Qué pago cada mes?",
+    a: "Depende del plan. En Luna pagas solo los minutos usados, sin mensualidad. En Tierra y Saturno pagas la mensualidad del plan más los minutos a su tarifa. Se cobra el último día del mes, según el uso real."
+  },
+  {
+    q: "¿Cómo pago la instalación?",
+    a: `La instalación es un pago único de $1,500 MXN por transferencia a la CLABE. Luego envías el screenshot del comprobante al WhatsApp ${WHATSAPP_DISPLAY}. Sin el comprobante no agendamos la visita al negocio.`
+  }
 ];
 
 function CountUp({ value, count }: { value: string; count?: number }) {
