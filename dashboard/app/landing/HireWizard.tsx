@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Dropdown from "./Dropdown";
 import SignaturePad from "./SignaturePad";
 import {
@@ -23,6 +23,28 @@ export type HirePrefill = {
 type HireWizardProps = {
   prefill?: HirePrefill | null;
 };
+
+const SERVICE_STATE = "Sonora";
+const SERVICE_CITY = "Hermosillo";
+
+const STATE_OPTIONS = [
+  { value: "Sonora", label: "Sonora", hint: "Disponible" },
+  { value: "Baja California", label: "Baja California", hint: "Próximamente", disabled: true },
+  { value: "Sinaloa", label: "Sinaloa", hint: "Próximamente", disabled: true },
+  { value: "Chihuahua", label: "Chihuahua", hint: "Próximamente", disabled: true },
+  { value: "Jalisco", label: "Jalisco", hint: "Próximamente", disabled: true },
+  { value: "CDMX", label: "Ciudad de México", hint: "Próximamente", disabled: true },
+  { value: "Nuevo León", label: "Nuevo León", hint: "Próximamente", disabled: true }
+] as const;
+
+const CITY_OPTIONS = [
+  { value: "Hermosillo", label: "Hermosillo", hint: "Disponible" },
+  { value: "Cajeme", label: "Ciudad Obregón", hint: "Próximamente", disabled: true },
+  { value: "Nogales", label: "Nogales", hint: "Próximamente", disabled: true },
+  { value: "San Luis Río Colorado", label: "San Luis Río Colorado", hint: "Próximamente", disabled: true },
+  { value: "Navojoa", label: "Navojoa", hint: "Próximamente", disabled: true },
+  { value: "Guaymas", label: "Guaymas", hint: "Próximamente", disabled: true }
+] as const;
 
 function contractDateLabel() {
   const now = new Date();
@@ -47,7 +69,8 @@ export default function HireWizard({ prefill }: HireWizardProps) {
   const [step, setStep] = useState(1);
   const [packageId, setPackageId] = useState<PackageId>(prefill?.packageId ?? "luna");
   const [address, setAddress] = useState("");
-  const [city, setCity] = useState("");
+  const [state, setState] = useState<string>(SERVICE_STATE);
+  const [city, setCity] = useState<string>(SERVICE_CITY);
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [phone, setPhone] = useState("");
@@ -56,7 +79,6 @@ export default function HireWizard({ prefill }: HireWizardProps) {
   const [signed, setSigned] = useState(false);
   const [copied, setCopied] = useState(false);
   const [signedOn, setSignedOn] = useState("");
-  const notified = useRef(false);
 
   useEffect(() => {
     setSignedOn(contractDateLabel());
@@ -74,19 +96,36 @@ export default function HireWizard({ prefill }: HireWizardProps) {
     setSigned(!empty);
   }, []);
 
-  const waHref = useMemo(() => {
-    const text = [
-      "Hola, ya pagué la instalación de Ai-Phones ($1,500 MXN).",
+  const hireDetails = useMemo(
+    () => [
       `Nombre: ${name}`,
       `Puesto: ${role}`,
-      `Negocio / ubicación: ${address}, ${city}`,
+      `Negocio / ubicación: ${address}, ${city}, ${state}`,
       `Teléfono: ${phone}`,
       `Correo: ${email}`,
       `Paquete: ${pack.name} (${formatRate(pack.rate)})`,
+      `Firma: ${signedOn || contractDateLabel()}`
+    ],
+    [address, city, email, name, pack.name, pack.rate, phone, role, signedOn, state]
+  );
+
+  const hireNotifyHref = useMemo(() => {
+    const text = [
+      "Nueva solicitud de instalación Ai-Phones",
+      `Instalación: ${formatMxn(INSTALL_FEE)} (va a transferir)`,
+      ...hireDetails
+    ].join("\n");
+    return `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(text)}`;
+  }, [hireDetails]);
+
+  const waHref = useMemo(() => {
+    const text = [
+      `Hola, ya pagué la instalación de Ai-Phones (${formatMxn(INSTALL_FEE)}).`,
+      ...hireDetails,
       "Adjunto el screenshot de la transferencia."
     ].join("\n");
     return `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(text)}`;
-  }, [address, city, email, name, pack.name, pack.rate, phone, role]);
+  }, [hireDetails]);
 
   function nextFromForm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,23 +139,14 @@ export default function HireWizard({ prefill }: HireWizardProps) {
 
   function nextFromBusiness(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (state !== SERVICE_STATE || city !== SERVICE_CITY) {
+      return;
+    }
     setStep(2);
   }
 
-  function notifyHire() {
-    if (notified.current) return;
-    notified.current = true;
-    void fetch("/api/hire", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ packageId, name, role, phone, email, address, city, signedOn })
-    })
-      .then((response) => {
-        if (!response.ok) notified.current = false;
-      })
-      .catch(() => {
-        notified.current = false;
-      });
+  function notifyHireByWhatsApp() {
+    window.open(hireNotifyHref, "_blank", "noopener,noreferrer");
   }
 
   async function copyClabe() {
@@ -189,19 +219,27 @@ export default function HireWizard({ prefill }: HireWizardProps) {
                 placeholder="Ej. Blvd. Solidaridad 123"
               />
             </label>
-            <label className="lp-field">
-              <span>Ciudad</span>
-              <input
-                required
-                id="hire-city"
-                name="city"
-                autoComplete="address-level2"
-                value={city}
-                onChange={(event) => setCity(event.target.value)}
-                placeholder="Ej. Hermosillo, Sonora"
-              />
-            </label>
-            <button type="submit" className="lp-btn lp-btn-primary">
+            <Dropdown
+              label="Estado"
+              value={state}
+              onChange={setState}
+              options={[...STATE_OPTIONS]}
+            />
+            <Dropdown
+              label="Ciudad"
+              value={city}
+              onChange={setCity}
+              options={[...CITY_OPTIONS]}
+            />
+            <p className="ap-hire-coverage">
+              Por ahora solo instalamos en <strong>Hermosillo, Sonora</strong>. Las demás ciudades
+              están bloqueadas hasta que abramos cobertura.
+            </p>
+            <button
+              type="submit"
+              className="lp-btn lp-btn-primary"
+              disabled={state !== SERVICE_STATE || city !== SERVICE_CITY}
+            >
               Continuar
             </button>
           </form>
@@ -290,7 +328,7 @@ export default function HireWizard({ prefill }: HireWizardProps) {
                 <strong>{name}</strong>, en su carácter de <strong>{role}</strong>,
                 solicita la instalación de la contestadora de IA en{" "}
                 <strong>
-                  {address}, {city}
+                  {address}, {city}, {state}
                 </strong>
                 .
               </p>
@@ -323,7 +361,7 @@ export default function HireWizard({ prefill }: HireWizardProps) {
                 className="lp-btn lp-btn-primary"
                 disabled={!signed}
                 onClick={() => {
-                  notifyHire();
+                  notifyHireByWhatsApp();
                   setStep(4);
                 }}
               >
@@ -347,9 +385,10 @@ export default function HireWizard({ prefill }: HireWizardProps) {
               </button>
             </div>
             <p>
-              Luego manda el screenshot de la transferencia al WhatsApp{" "}
-              <strong>{WHATSAPP_DISPLAY}</strong>. Sin el comprobante no agendamos
-              la visita.
+              Al firmar se abrió WhatsApp con tu solicitud a{" "}
+              <strong>{WHATSAPP_DISPLAY}</strong>. Envía ese mensaje y, después de
+              transferir, manda el screenshot del comprobante. Sin el comprobante
+              no agendamos la visita.
             </p>
             <a className="lp-btn lp-btn-primary" href={waHref} target="_blank" rel="noreferrer">
               Enviar comprobante por WhatsApp

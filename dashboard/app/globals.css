@@ -5614,6 +5614,43 @@ html:has(.ap-root) body {
   margin-left: auto;
 }
 
+.ap-dropdown-menu li.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  color: #9ca3af;
+  transform: none !important;
+  background: transparent !important;
+}
+
+.ap-dropdown-menu li.is-disabled small {
+  color: #f59e0b;
+}
+
+.ap-hire-coverage {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tx-drawer .ap-hire-coverage {
+  background: #fff8eb;
+  border-color: #f5d08a;
+  color: #92400e;
+}
+
+.tx-drawer .ap-dropdown-menu li.is-disabled {
+  color: #9ca3af;
+}
+
+.tx-drawer .ap-dropdown-menu li.is-disabled small {
+  color: #b45309;
+}
+
 /* FAQ flip cards */
 .ap-flip-grid {
   flex: 1 1 0;
