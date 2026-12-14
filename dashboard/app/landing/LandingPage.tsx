@@ -16,9 +16,10 @@ import QuoteCalculator from "./QuoteCalculator";
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--tx-sans" });
 const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["300", "500", "600"], variable: "--tx-display" });
 
-type SectionId = "inicio" | "luna" | "tierra" | "saturno" | "cotizar" | "ayuda";
+type SectionId = "inicio" | "como" | "luna" | "tierra" | "saturno" | "cotizar" | "ayuda";
 
 const NAV: { id: SectionId; label: string }[] = [
+  { id: "como", label: "Cómo funciona" },
   { id: "luna", label: "Luna" },
   { id: "tierra", label: "Tierra" },
   { id: "saturno", label: "Saturno" },
@@ -52,6 +53,13 @@ const PLAN_COPY: Record<PackageId, { kicker: string; specs: { value: string; lab
     ]
   }
 };
+
+const HOW_STEPS = [
+  { title: "Tu cliente marca", text: "Al mismo número de siempre de tu restaurante." },
+  { title: "La IA contesta", text: "El desvío llega a un conmutador en la nube que atiende varias llamadas a la vez." },
+  { title: "Toma el pedido", text: "Ofrece menú y promociones, confirma extras, domicilio y forma de pago." },
+  { title: "Llega a tu cocina", text: "El pedido aparece al instante en tu panel, con la conversación completa." }
+];
 
 const FAQ = [
   { q: "¿Cambiamos el número del restaurante?", a: "No. Tus clientes marcan el mismo. Solo se desvía al conmutador de la IA." },
@@ -214,7 +222,42 @@ export default function LandingPage() {
               Contratar
             </button>
           </div>
-          <button type="button" className="tx-scroll" onClick={() => go("luna")} aria-label="Ver planes" />
+          <button type="button" className="tx-scroll" onClick={() => go("como")} aria-label="Ver cómo funciona" />
+        </div>
+      </section>
+
+      <section id="como" className="tx-section tx-how">
+        <img className="tx-bg" src="/landing/how-bg.jpg" alt="" />
+        <div className="tx-shade tx-shade-strong" />
+        <div className="tx-top">
+          <small>Conoce el servicio</small>
+          <h2>¿Qué es Ai-Phones y cómo funciona?</h2>
+          <p>
+            Una contestadora con inteligencia artificial que atiende las llamadas de tu
+            restaurante, toma el pedido completo y lo manda directo a tu cocina.
+          </p>
+        </div>
+        <div className="tx-bottom">
+          <ol className="tx-how-steps">
+            {HOW_STEPS.map((step, index) => (
+              <li key={step.title}>
+                <span className="tx-how-num">0{index + 1}</span>
+                <strong>{step.title}</strong>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="tx-note">
+            Tu número no cambia · Apaga o prende ingredientes y platillos desde tu panel
+          </p>
+          <div className="tx-ctas">
+            <button type="button" className="tx-btn tx-btn-light" onClick={() => go("luna")}>
+              Ver planes
+            </button>
+            <button type="button" className="tx-btn tx-btn-ghost" onClick={() => go("cotizar")}>
+              Cotizar gratis
+            </button>
+          </div>
         </div>
       </section>
 

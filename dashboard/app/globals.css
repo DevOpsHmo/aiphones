@@ -6326,6 +6326,103 @@ html:has(.tx-root) body {
 .tx-section.is-in .tx-faq-body > :nth-child(2) { transition-delay: 0.2s; }
 .tx-section.is-in .tx-faq-body > :nth-child(3) { transition-delay: 0.4s; }
 
+/* ---------- Cómo funciona ---------- */
+.tx-how .tx-shade-strong {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.tx-how .tx-bg {
+  filter: blur(10px);
+}
+
+.tx-how .tx-top h2 {
+  font-size: clamp(32px, min(6vw, 8vh), 80px);
+  max-width: 1000px;
+}
+
+.tx-how .tx-top p {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.tx-how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.6vw, 18px);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.tx-how-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(14px, 2.4vh, 22px);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s var(--tx-ease), transform 1s var(--tx-ease);
+}
+
+.tx-section.is-in .tx-how-steps li {
+  opacity: 1;
+  transform: none;
+}
+
+.tx-section.is-in .tx-how-steps li:nth-child(1) { transition-delay: 0.2s; }
+.tx-section.is-in .tx-how-steps li:nth-child(2) { transition-delay: 0.3s; }
+.tx-section.is-in .tx-how-steps li:nth-child(3) { transition-delay: 0.4s; }
+.tx-section.is-in .tx-how-steps li:nth-child(4) { transition-delay: 0.5s; }
+
+.tx-how-num {
+  font-family: var(--tx-display), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tx-how-steps strong {
+  font-family: var(--tx-display), sans-serif;
+  font-weight: 500;
+  font-size: clamp(18px, 2.6vh, 24px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tx-how-steps p {
+  margin: 0;
+  font-size: clamp(12px, 1.7vh, 14px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 820px) {
+  .tx-how-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .tx-how-steps li {
+    padding: 12px;
+  }
+
+  .tx-how-steps p {
+    display: none;
+  }
+
+  .tx-how .tx-top p {
+    font-size: 14px;
+  }
+}
+
 /* ---------- Planets ---------- */
 .tx-plan {
   background: radial-gradient(ellipse at 50% 120%, #0b1020 0%, #000 60%);
