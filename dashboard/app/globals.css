@@ -6237,49 +6237,63 @@ html:has(.tx-root) body {
 .tx-ctas {
   display: flex;
   justify-content: center;
-  gap: clamp(10px, 2vw, 24px);
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 18px);
   width: 100%;
+  max-width: 640px;
 }
 
 .tx-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: min(264px, 42vw);
-  height: 42px;
-  padding: 0 24px !important;
-  border-radius: 6px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.02em;
-  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+  box-sizing: border-box;
+  min-width: min(280px, 44vw);
+  min-height: 56px;
+  height: auto;
+  padding: 16px 32px !important;
+  border-radius: 999px !important;
+  font-family: var(--tx-sans), system-ui, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .tx-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .tx-btn-light {
-  background: rgba(244, 244, 244, 0.95) !important;
+  background: #fff !important;
   color: #171a20 !important;
+  border: 2px solid #fff !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .tx-btn-light:hover {
-  background: #fff !important;
+  background: #f3e8ff !important;
+  border-color: #f3e8ff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(123, 47, 240, 0.35);
 }
 
 .tx-btn-ghost {
-  background: rgba(23, 26, 32, 0.55) !important;
-  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
   color: #fff !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .tx-btn-ghost:hover {
-  background: #fff !important;
-  color: #171a20 !important;
-  border-color: #fff !important;
+  background: rgba(123, 47, 240, 0.85) !important;
+  border-color: #7b2ff0 !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(123, 47, 240, 0.45);
 }
 
 .tx-scroll {
@@ -7194,12 +7208,16 @@ html:has(.tx-root) body {
   .tx-ctas {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
+    max-width: none;
   }
 
   .tx-btn {
     min-width: 0;
     width: 100%;
+    min-height: 56px;
+    padding: 16px 22px !important;
+    font-size: 16px !important;
   }
 
   .tx-root .lp-quote-card {
@@ -7634,13 +7652,16 @@ html:has(.tx-root) body {
 
   .tx-ctas {
     width: 100%;
-    gap: 8px;
+    max-width: none;
+    gap: 10px;
   }
 
   .tx-ctas .tx-btn {
-    flex: 1;
-    height: 42px;
+    flex: 1 1 calc(50% - 6px);
     min-width: 0;
+    min-height: 54px;
+    padding: 14px 18px !important;
+    font-size: 15px !important;
   }
 
   .tx-hero .tx-bottom,
@@ -7794,6 +7815,7 @@ html:has(.tx-root) body {
 
   .tx-faq-body .tx-btn {
     width: 100%;
+    min-height: 54px;
   }
 
   .tx-footer {
