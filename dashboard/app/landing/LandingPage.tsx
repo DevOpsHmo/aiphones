@@ -117,13 +117,6 @@ export default function LandingPage() {
   const [hireOpen, setHireOpen] = useState(false);
   const [hirePack, setHirePack] = useState<PackageId | null>(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [faqAuto, setFaqAuto] = useState(true);
-
-  useEffect(() => {
-    if (!faqAuto) return;
-    const timer = window.setTimeout(() => setFaqIndex((i) => (i + 1) % FAQ.length), 6000);
-    return () => window.clearTimeout(timer);
-  }, [faqAuto, faqIndex]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -322,7 +315,7 @@ export default function LandingPage() {
         <div className="tx-shade tx-shade-strong" />
         <div className="tx-faq-body">
           <h2>Preguntas</h2>
-          <div className={`tx-ask${faqAuto ? " is-auto" : ""}`}>
+          <div className="tx-ask">
             <div className="tx-ask-list" role="tablist" aria-label="Preguntas frecuentes">
               {FAQ.map((item, index) => (
                 <button
@@ -333,14 +326,11 @@ export default function LandingPage() {
                   aria-selected={faqIndex === index}
                   aria-controls="faq-panel"
                   className={faqIndex === index ? "is-active" : ""}
-                  onClick={() => {
-                    setFaqAuto(false);
-                    setFaqIndex(index);
-                  }}
+                  onClick={() => setFaqIndex(index)}
                 >
                   <span className="tx-ask-num">0{index + 1}</span>
                   <span className="tx-ask-q">{item.q}</span>
-                  <span className="tx-ask-bar" key={faqAuto && faqIndex === index ? `run-${faqIndex}` : "idle"} />
+                  <span className="tx-ask-bar" />
                 </button>
               ))}
             </div>
